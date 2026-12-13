@@ -1,4 +1,4 @@
 sim_build/
 venv/
-result.xml
-test/pycache/
+results.xml
+**/__pycache__/
