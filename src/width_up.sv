@@ -1,3 +1,5 @@
+`default_nettype none
+
 module width_up(
     input logic rx_clk, rx_rst,
     input logic s_axis_tvalid, s_axis_tlast, s_axis_tuser,
