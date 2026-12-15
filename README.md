@@ -14,7 +14,7 @@ Below is the structure I am going to follow, the MAC block I will be using Alex 
 --- 
 
 > 12-12-2026
-- Finished `width_up.sv` module, this is for accumulating AXI 1 frame byte streams from MAC block and extend it into 64 frame byte.
+- Finished reusable `width_up.sv` module, this is for accumulating AXI 1 frame byte streams from MAC block and extend it into 64 frame byte.
 - Purpose of this is to give headroom to switch to operate under heavy workload ( design is assuming GMII, which is 1Gbps = 125MHz x 8 bits per clk )
 - Haven't verify but will do in next session. 
 
@@ -31,9 +31,15 @@ Below is the structure I am going to follow, the MAC block I will be using Alex 
 
 ---
 
->12-14-2026
-- Implemented reusable `async_FIFO`, handles CDC between rx and tx.
+> 12-14-2026
+- Implemented reusable `async_FIFO.sv`, handles CDC between rx and tx.
 - Haven't test it will do next session.
 - Improve Makefile to include wildcards in test, wave, etc.
 
 ---
+
+> 12-15-2026
+- Implemented reusable `packet_FIFO.sv`, handles frame dropping, rollback, and hands off complete frame to the core beat by beat.
+- Still haven't verified, will do later.
+
+
