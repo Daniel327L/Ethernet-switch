@@ -28,3 +28,12 @@ Below is the structure I am going to follow, the MAC block I will be using Alex 
 
 ![](Images/tb_width_up.png)
 *tb_width_up passing*
+
+---
+
+>12-14-2026
+- Implemented reusable `async_FIFO`, handles CDC between rx and tx.
+- Haven't test it will do next session.
+- Improve Makefile to include wildcards in test, wave, etc.
+
+---

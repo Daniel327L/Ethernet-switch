@@ -1,3 +1,5 @@
+`default_nettype none
+
 module switch_top #{
     parameter PORT_NUM = 2
 }{  
