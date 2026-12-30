@@ -42,4 +42,20 @@ Below is the structure I am going to follow, the MAC block I will be using Alex 
 - Implemented reusable `packet_FIFO.sv`, handles frame dropping, rollback, and hands off complete frame to the core beat by beat.
 - Still haven't verified, will do later.
 
+---
+
+> 12-30-2026
+- Implemented both async (`tb_async_FIFO.py`) and packet FIFO testbench (`tb_packet_FIFO.py`).
+- Async testbnech seperates the tx and rx, tests include using different clk speed for both side, pushing capacity to full, and asynchronous paushing of either side. 
+- Packet testbench is configured to always ready to recieve (`s_axis_tready`) which simulates the real life situation. Test includes normal back to back frame passing, which checks edge case such as maximum frame length reached and a partial last beat. Next is single beat frame cases, which is the busiest case for the packet_FIFO since every clk has a tlast. Then, a bad frame test which test whether or not the packet is dropping them correctly. and overflow case where the core is not ready to recieve. Finally, everything scrambled togehter with intermittent gap in between, including giant frames, bad frames, async_FIFO being idle, overflow etc.
+- One thing to note is the simulation dosen't cover metastability, and we've picked 190 as the hard limit of maximum frame length.
+- Wrote `width_down.sv` which hands off byte from a beat after the switch core, compiled but haven't test.
+
+![](Images/async_tb.png)
+*tb_async_FIFO passing*
+
+![alt text](Images/packet_tb.png)
+*tb_packet_FIFO passing*
+
+--- 
 

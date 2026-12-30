@@ -3,7 +3,7 @@
 module packet_FIFO #(
     parameter ADDR_W = 9 //same with async_FIFO
 )(
-    input logic tx_clk, tx_rst, //from the core
+    input logic core_clk, core_rst, //from the core
     input logic [63:0] s_axis_tdata,
     input logic [7:0] s_axis_tkeep,
     input logic s_axis_tlast, s_axis_tuser, s_axis_tvalid,
@@ -99,3 +99,4 @@ assign m_axis_tdata = rd_reg[63:0];
 
 endmodule  
 
+`default_nettype wire

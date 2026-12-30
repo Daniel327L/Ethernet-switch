@@ -96,6 +96,7 @@ always_ff@(posedge rx_clk) begin
     end
 end
 
+    //output is kept combinational to avoid gap 
     assign m_axis_tvalid = out_valid; //to let next module know the beat is valid to send 
     assign m_axis_tdata = out_data;
     assign m_axis_tkeep = out_keep;
@@ -104,3 +105,5 @@ end
 
 
 endmodule
+
+`default_nettype wire

@@ -1,7 +1,7 @@
 `default_nettype none
 
 module async_FIFO #(
-    parameter ADDR_W = 9; //control how big the FIFO regs are
+    parameter ADDR_W = 9 //control how big the FIFO regs are
 )(
     input logic rx_clk, rx_rst, //the width_up side
     input logic tx_clk, tx_rst, //the core side
@@ -113,3 +113,4 @@ end
 
 endmodule
 
+`default_nettype wire
